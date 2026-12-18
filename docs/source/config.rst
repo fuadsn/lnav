@@ -520,6 +520,20 @@ command.
 
 .. _pipercfg:
 
+When you pipe a large stream into **lnav**, it rotates the capture after
+each file reaches the configured size.  The default is 10 MiB per capture
+file.  To reduce the number of separate files for a large input, run this
+command in **lnav** before starting the capture:
+
+.. code-block:: text
+
+   :config /tuning/piper/max-size 209715200
+
+The size is in bytes; this example sets it to 200 MiB.  This changes the
+rotation threshold for new captures, not the files already captured.
+Larger files can use more disk space; the number of rotated files retained
+is configured separately with :code:`/tuning/piper/rotations`.
+
 .. jsonschema:: ../schemas/config-v1.schema.json#/properties/tuning/properties/piper
 
 .. jsonschema:: ../schemas/config-v1.schema.json#/definitions/clip-commands
