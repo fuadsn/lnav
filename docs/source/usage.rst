@@ -84,6 +84,16 @@ invocation or you can run the following command to clean them up immediately:
 In order to limit the amount of data captured, lnav will rotate the
 underlying files as needed.  To capture more/less data, adjust the options
 detailed in the :ref:`piper configuration<pipercfg>` section.
+For example, to raise the maximum size of each capture file to 200 MiB,
+run this lnav command before starting the next capture:
+
+.. code-block:: text
+
+    :config /tuning/piper/max-size 209715200
+
+The value is in bytes. The setting is saved in the configuration and
+rotation still applies once a capture file reaches the configured size.
+It does not recover data that has already been discarded by rotation.
 
 Archive Support
 ^^^^^^^^^^^^^^^
